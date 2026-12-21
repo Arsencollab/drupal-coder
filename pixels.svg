@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1080" viewBox="0 0 900 1080">
+  <rect x="0" y="0" width="180" height="180" fill="#fdf9dd"/>
+  <rect x="360" y="0" width="180" height="180" fill="#fdf0d6"/>
+  <rect x="540" y="0" width="180" height="180" fill="#fbe6d6"/>
+  <rect x="720" y="0" width="180" height="180" fill="#fadbd9"/>
+  <rect x="180" y="180" width="180" height="180" fill="#fdfde2"/>
+  <rect x="540" y="180" width="180" height="180" fill="#fdf1d9"/>
+  <rect x="720" y="180" width="180" height="180" fill="#fce6d5"/>
+  <rect x="540" y="360" width="180" height="180" fill="#fdf9dd"/>
+  <rect x="720" y="360" width="180" height="180" fill="#fdf0d6"/>
+  <rect x="180" y="540" width="180" height="180" fill="#fdf9dd"/>
+  <rect x="720" y="540" width="180" height="180" fill="#fbe6d6"/>
+  <rect x="540" y="720" width="180" height="180" fill="#fdf9dd"/>
+  <rect x="720" y="720" width="180" height="180" fill="#fcf0d7"/>
+  <rect x="180" y="900" width="180" height="180" fill="#fdfde2"/>
+  <rect x="360" y="900" width="180" height="180" fill="#fdf9dd"/>
+  <rect x="540" y="900" width="180" height="180" fill="#fce6d5"/>
+  <rect x="720" y="900" width="180" height="180" fill="#fadbd9"/>
+</svg>
