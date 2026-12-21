@@ -1,57 +1,79 @@
-/*global document, window, FormData, fetch */
-"use strict";
+/*jslint browser, long */
+/*global document, window */
+import $ from "jquery";
+import {mountContact} from "./contact.js";
 
-// 1. Основное меню и подменю
 const navigation = document.querySelector(".navigation");
 const burger = document.querySelector("#burger");
 const groups = document.querySelectorAll(".dropdown");
 const desktop = window.matchMedia("(min-width: 1040px)");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function toggle(button) {
-    const isOpen = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!isOpen));
+function expanded(button) {
+    return button.getAttribute("aria-expanded") === "true";
 }
 
-function closeMenu() {
-    burger.setAttribute("aria-expanded", "false");
+// На компьютере состояние читает CSS, на телефоне высоту меняет jQuery.
+function displayPanel(button, visible) {
+    if (expanded(button) === visible) {
+        return;
+    }
+    button.setAttribute("aria-expanded", String(visible));
+    if (!desktop.matches) {
+        const panel = $(button.nextElementSibling).stop(true, true);
+        const duration = (
+            reduced.matches
+            ? 0
+            : 210
+        );
+        if (visible) {
+            panel.slideDown(duration);
+        } else {
+            panel.slideUp(duration);
+        }
+    }
+}
+
+function closeGroups() {
     groups.forEach(function (group) {
-        group.querySelector("button").setAttribute("aria-expanded", "false");
+        displayPanel(group.querySelector("button"), false);
     });
 }
 
+function closeMenu() {
+    closeGroups();
+    displayPanel(burger, false);
+}
+
 burger.addEventListener("click", function () {
-    if (burger.getAttribute("aria-expanded") === "true") {
+    if (expanded(burger)) {
         closeMenu();
     } else {
-        toggle(burger);
+        displayPanel(burger, true);
     }
 });
 
 groups.forEach(function (group) {
     const button = group.querySelector("button");
-
     group.addEventListener("mouseenter", function () {
         if (desktop.matches) {
-            closeMenu();
-            button.setAttribute("aria-expanded", "true");
+            closeGroups();
+            displayPanel(button, true);
         }
     });
     group.addEventListener("mouseleave", function () {
         if (desktop.matches) {
-            button.setAttribute("aria-expanded", "false");
+            displayPanel(button, false);
         }
     });
     button.addEventListener("click", function () {
-        if (desktop.matches) {
-            closeMenu();
-            button.setAttribute("aria-expanded", "true");
-        } else {
-            toggle(button);
-        }
+        const open = desktop.matches || !expanded(button);
+        closeGroups();
+        displayPanel(button, open);
     });
     group.addEventListener("focusout", function (event) {
         if (desktop.matches && !group.contains(event.relatedTarget)) {
-            button.setAttribute("aria-expanded", "false");
+            displayPanel(button, false);
         }
     });
 });
@@ -66,25 +88,16 @@ document.addEventListener("keydown", function (event) {
         closeMenu();
     }
 });
-desktop.addEventListener("change", closeMenu);
+desktop.addEventListener("change", function () {
+    closeMenu();
+    $("#menu, .submenu").stop(true, true).removeAttr("style");
+});
 
-// Переход по ссылке из меню сразу открывает нужный ответ.
 document.querySelector("a[href='#https']").addEventListener("click", function () {
     document.querySelector("#https").open = true;
 });
 
-// 2. Выбор тарифа. Уже введённый комментарий остаётся в поле.
-const form = document.querySelector("#request");
-const comment = form.elements.namedItem("comment");
-
-document.querySelectorAll("[data-plan]").forEach(function (link) {
-    link.addEventListener("click", function () {
-        const message = comment.value.replace(/^Интересует тариф «[^»]+»\.\s*/, "");
-        comment.value = "Интересует тариф «" + link.dataset.plan + "». " + message;
-    });
-});
-
-// 3. Слайдер отзывов. После последнего отзыва снова идёт первый.
+// После последнего отзыва снова идёт первый.
 const slides = document.querySelectorAll(".slide");
 let current = 0;
 
@@ -103,73 +116,5 @@ document.querySelector("#prev").addEventListener("click", function () {
     showReview(-1);
 });
 
-// Форма. Пустая строка включает режим показа на компьютере.
-// Для настоящей отправки сюда можно вставить URL обработчика формы.
-const formUrl = "";
-const storageKey = "drupal-coder-request";
-const result = document.querySelector("#result");
-const receipt = document.querySelector("#receipt");
-const submit = form.querySelector("button[type='submit']");
+mountContact();
 
-function showReceipt(text) {
-    receipt.querySelector("p").textContent = text;
-    receipt.hidden = !text;
-}
-
-if (formUrl) {
-    document.querySelector("#demo-note").hidden = true;
-} else {
-    try {
-        showReceipt(window.localStorage.getItem(storageKey));
-    } catch (error) {
-        result.textContent = "Для демонстрации разрешите хранение данных в браузере.";
-    }
-}
-
-function saveLocal(data) {
-    const text = [
-        data.get("name"),
-        data.get("phone"),
-        data.get("email"),
-        data.get("comment")
-    ].join("\n");
-    window.localStorage.setItem(storageKey, text);
-    showReceipt(text);
-    result.textContent = "Заявка сохранена в этом браузере. На сервер данные не отправлялись.";
-}
-
-document.querySelector("#clear").addEventListener("click", function () {
-    window.localStorage.removeItem(storageKey);
-    showReceipt("");
-    receipt.open = false;
-    result.textContent = "Заявка удалена из браузера.";
-});
-
-form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    const data = new FormData(form);
-    submit.disabled = true;
-    result.textContent = "";
-    try {
-        if (formUrl) {
-            const response = await fetch(formUrl, {
-                method: "POST",
-                headers: {Accept: "application/json"},
-                body: data
-            });
-            if (!response.ok) {
-                throw new Error("Ошибка отправки");
-            }
-            result.textContent = "Заявка отправлена!";
-        } else {
-            saveLocal(data);
-        }
-        form.reset();
-    } catch (error) {
-        result.textContent = formUrl
-            ? "Не удалось отправить заявку. Попробуйте ещё раз."
-            : "Не удалось сохранить заявку. Разрешите хранение данных в браузере.";
-    } finally {
-        submit.disabled = false;
-    }
-});

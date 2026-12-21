@@ -6,8 +6,8 @@
   <meta name="description" content="Поддержка и сопровождение сайтов на Drupal. Услуги, тарифы, команда и примеры работ Drupal-coder.">
   <title>Поддержка сайтов на Drupal | Drupal-coder</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.dev.js?v=2" defer></script>
 </head>
 <body>
   <!-- 1. Первый экран и навигация -->
@@ -51,7 +51,10 @@
         <div>
           <h1>Поддержка<br>сайтов на Drupal</h1>
           <p>Сопровождение и поддержка сайтов<br> на CMS Drupal любых версий и запущенности</p>
-          <a class="button" href="#rates">Тарифы</a>
+          <div class="hero-actions">
+            <a class="button" href="#rates">Тарифы</a>
+            <button type="button" class="open-contact" data-plan="" aria-haspopup="dialog">Связаться с нами</button>
+          </div>
         </div>
         <ul class="facts">
           <li><strong>#1 <img src="cup.png" alt=""></strong>Drupal-разработчик в России по версии Рейтинга Рунета</li>
@@ -179,7 +182,7 @@
               <li>Неиспользованные оплаченные часы переносятся на следующий месяц</li>
               <li>Предоплата от 6 000 рублей в месяц</li>
             </ul>
-            <a class="button" data-plan="Стартовый" href="#contacts">Свяжитесь с нами!</a>
+            <a class="button" data-plan="Стартовый" href="#contacts" aria-haspopup="dialog">Свяжитесь с нами!</a>
           </article>
           <article class="plan featured">
             <h3>Бизнес</h3>
@@ -190,7 +193,7 @@
               <li>Неиспользованные оплаченные часы не переносятся</li>
               <li>Предоплата от 30 000 рублей в месяц</li>
             </ul>
-            <a class="button" data-plan="Бизнес" href="#contacts">Свяжитесь с нами!</a>
+            <a class="button" data-plan="Бизнес" href="#contacts" aria-haspopup="dialog">Свяжитесь с нами!</a>
           </article>
           <article class="plan">
             <h3>VIP</h3>
@@ -201,11 +204,11 @@
               <li>Неиспользованные оплаченные часы не переносятся</li>
               <li>Предоплата от 270 000 рублей в месяц</li>
             </ul>
-            <a class="button" data-plan="VIP" href="#contacts">Свяжитесь с нами!</a>
+            <a class="button" data-plan="VIP" href="#contacts" aria-haspopup="dialog">Свяжитесь с нами!</a>
           </article>
         </div>
         <p>Вам не подходят наши тарифы? Оставьте заявку, и мы предложим вам индивидуальные условия!</p>
-        <a class="custom-plan" data-plan="Индивидуальный" href="#contacts">Получить индивидуальный тариф</a>
+        <a class="custom-plan" data-plan="Индивидуальный" href="#contacts" aria-haspopup="dialog">Получить индивидуальный тариф</a>
       </div>
     </section>
 
@@ -214,15 +217,15 @@
       <ul class="icon-grid">
         <li id="ads">
           <img src="competency-20.svg" alt="">
-          <strong>от 1ч</strong>Настройка события GA в интернет-магазине
+          <strong>от 1 ч</strong>Настройка события GA в интернет-магазине
         </li>
         <li>
           <img src="competency-21.svg" alt="">
-          <strong>от 20ч</strong>Разработка мобильной версии сайта
+          <strong>от 20 ч</strong>Разработка мобильной версии сайта
         </li>
         <li>
           <img src="competency-22.svg" alt="">
-          <strong>от 8ч</strong>Интеграция модуля оплаты
+          <strong>от 8 ч</strong>Интеграция модуля оплаты
         </li>
       </ul>
     </section>
@@ -413,7 +416,7 @@
     <div class="container contact-grid">
       <div class="contact-info">
         <h2>Оставить заявку на поддержку сайта</h2>
-        <p>Срочно нужна поддержка сайта? Ваша команда не успевает справиться самостоятельно или предыдущий подрядчик не справился с работой? Тогда вам точно к нам! Просто оставьте заявку, и наш менеджер с вами свяжется!</p>
+        <p>Опишите задачу и укажите, как с вами связаться. В учебной версии после отправки появится номер заявки. Сообщение сохранится на тестовом сервере.</p>
         <address>
           <a href="tel:88002222673">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H8L10 9L7 11Q9 15 13 17L15 14L20 16V21C10 22 2 14 3 4Z"/></svg>
@@ -425,25 +428,9 @@
           </a>
         </address>
       </div>
-      <form id="request" method="post">
-        <input type="text" name="name" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" required maxlength="80" pattern=".*\S.*">
-        <input type="tel" name="phone" aria-label="Телефон" placeholder="Телефон" autocomplete="tel" required maxlength="25"
-               pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9 +\(\)\-]+" title="Введите от 7 до 15 цифр номера телефона">
-        <input type="email" name="email" aria-label="E-mail" placeholder="E-mail" autocomplete="email" required maxlength="150">
-        <textarea name="comment" aria-label="Ваш комментарий" placeholder="Ваш комментарий" maxlength="1500" rows="5"></textarea>
-        <label>
-          <input type="checkbox" name="consent" required>
-          <span>Отправляя заявку, я даю согласие на <em>обработку своих персональных данных.</em></span>
-        </label>
-        <p id="demo-note">Учебная форма. Используйте вымышленные данные. Заявка сохранится только в этом браузере.</p>
-        <button class="button" type="submit">Свяжитесь с нами</button>
-        <p id="result" role="status"></p>
-        <details id="receipt" hidden>
-          <summary>Последняя заявка</summary>
-          <p></p>
-          <button type="button" id="clear">Удалить заявку из браузера</button>
-        </details>
-      </form>
+      <div id="contact-app">
+        <p>Для работы формы включите JavaScript. Для связи также доступны телефон и почта.</p>
+      </div>
     </div>
 
     <div class="bottom">

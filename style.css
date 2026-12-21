@@ -91,7 +91,7 @@ h3 { font-size: 1.125rem; line-height: 1.22; }
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-#burger[aria-expanded="true"] + #menu { display: block; }
+
 #menu a, .dropdown button {
   width: 100%;
   padding: 10px 20px;
@@ -109,7 +109,7 @@ h3 { font-size: 1.125rem; line-height: 1.22; }
   transform: translateY(2px);
 }
 .submenu { display: none; }
-.dropdown button[aria-expanded="true"] + .submenu { display: block; }
+
 #menu .submenu a { padding-left: 36px; }
 
 /* Видео и статистика */
@@ -409,27 +409,6 @@ address a { display: flex; align-items: center; gap: 15px; }
 address a:first-child { font-size: 1.5rem; text-decoration: none; margin-bottom: 10px; }
 footer svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 address svg { opacity: .75; }
-form { display: grid; gap: 7px; color: white; min-width: 0; }
-form > input, textarea {
-  width: 100%;
-  min-width: 0;
-  background: rgb(4 6 19 / 22%);
-  border: 1px solid #666974;
-  border-radius: 5px;
-  padding: 15px 23px;
-  resize: vertical;
-}
-textarea { min-height: 154px; }
-form ::placeholder { color: #f5f6fb; opacity: 1; }
-form :focus-visible { outline: 1px solid var(--orange); outline-offset: 0; }
-form label { display: flex; gap: 12px; font-size: .8125rem; margin: 4px 0; cursor: pointer; }
-form em { font-style: normal; color: #ff765e; }
-form input[type="checkbox"] { flex-shrink: 0; width: 23px; height: 23px; margin: 0; accent-color: var(--orange); }
-#demo-note { color: #c4c6d1; font-size: .8125rem; margin: 4px 0 9px; }
-#result:empty { display: none; }
-#result, #receipt { margin-top: 8px; font-size: .875rem; overflow-wrap: anywhere; }
-#receipt summary, #clear { text-decoration: underline; }
-#receipt p { white-space: pre-line; margin: 12px 0; }
 .bottom { padding: 54px 0 35px; border-top: 1px solid #52545f; }
 .shortcuts { display: flex; gap: 12px; margin-bottom: 15px; }
 .shortcuts a {
@@ -540,7 +519,7 @@ form input[type="checkbox"] { flex-shrink: 0; width: 23px; height: 23px; margin:
   .navigation { position: relative; padding: 0; background: none; min-height: 32px; }
   .brand { width: 172px; }
   #burger { display: none; }
-  #menu, #burger[aria-expanded="true"] + #menu {
+  #menu {
     position: static;
     background: none;
     display: flex;
@@ -553,12 +532,22 @@ form input[type="checkbox"] { flex-shrink: 0; width: 23px; height: 23px; margin:
   #menu > li:first-child > a { color: white; box-shadow: inset 0 -3px var(--orange); }
   .dropdown { position: relative; }
   .submenu {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-9px);
+    transition: opacity .18s, transform .18s, visibility .18s;
     position: absolute;
     top: 100%;
     left: 0;
     width: 238px;
     background: var(--orange);
     padding: 8px 0;
+  }
+  .dropdown button[aria-expanded="true"] + .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
   #about { left: auto; right: 0; }
   #menu .submenu a { padding: 5px 15px; }
@@ -575,3 +564,73 @@ form input[type="checkbox"] { flex-shrink: 0; width: 23px; height: 23px; margin:
   .people h3 { font-size: .9rem; }
   .controls { gap: 8px; }
 }
+
+/* Кнопка в шапке и общая контактная форма */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 30px; }
+.open-contact { padding: 10px 0; color: white; font-size: .9rem; }
+.open-contact::after { content: " ↗"; font-size: 1.15em; color: #ff755d; }
+.open-contact:hover, .clear-draft:hover { color: #ff967e; }
+#contact-app, .field { min-width: 0; }
+.request { display: grid; gap: 10px; color: white; min-width: 0; }
+.request input:not([type="checkbox"]), .request textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: rgb(4 6 19 / 23%);
+  border: 1px solid #737886;
+  border-radius: 5px;
+  padding: 14px 18px;
+}
+.request textarea { min-height: 120px; resize: vertical; }
+.request ::placeholder { color: #e8ebf3; opacity: 1; }
+.request :focus-visible { outline: 2px solid #ff896b; outline-offset: 1px; }
+.request .agreement { display: flex; gap: 11px; font-size: .8125rem; margin-top: 4px; cursor: pointer; }
+.request input[type="checkbox"] { flex-shrink: 0; width: 21px; height: 21px; margin: 0; accent-color: var(--orange); }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.request .notice, .clear-draft { font-size: .785rem; line-height: 1.5; color: #c4c9d8; }
+.clear-draft, .chosen button { justify-self: center; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+.chosen { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #ff987f; font-size: .9rem; }
+.chosen button { color: #ddd; font-size: .8rem; }
+.request .hint { font-size: .82rem; color: #ffac9a; }
+.field .hint { margin-top: 4px; }
+.request input[aria-invalid="true"] { border-color: #ff846b; }
+.receipt { overflow-wrap: anywhere; display: grid; gap: 18px; padding: 24px; background: #ffffff0f; border-radius: 6px; }
+.receipt h3 { font-size: 1.25rem; color: white; }
+.request :disabled { opacity: .8; cursor: wait; }
+.spinner { width: 18px; height: 18px; border: 2px solid #ffffff85; border-top-color: white; border-radius: 50%; margin-right: 10px; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Диалог располагается поверх всех блоков сайта. */
+.dialog-open { overflow: hidden; }
+.contact-dialog {
+  width: min(510px, 100% - 24px);
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid #ffffff38;
+  background: var(--dark);
+  color: white;
+  box-shadow: 0 25px 100px #0006;
+  overscroll-behavior: contain;
+}
+.contact-dialog::backdrop { background: rgb(1 5 20 / var(--veil, .72)); }
+.dialog-body { padding: 25px 16px 16px; }
+.dialog-body h2 { color: white; font-size: 1.375rem; text-align: left; padding-right: 36px; }
+.dialog-body textarea { min-height: 86px; }
+.dismiss { position: absolute; top: 10px; right: 7px; width: 44px; height: 44px; font-size: 1.85rem; }
+.dismiss:hover { color: #ff836a; }
+@media (min-width: 520px) {
+  .dialog-body { padding: 32px 32px 20px; }
+  .dialog-body h2 { font-size: 1.75rem; }
+  .dismiss { top: 19px; right: 19px; }
+}
+@media (min-width: 1000px) {
+  .hero-actions { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .submenu { transition: none; }
+  .spinner { animation: none; }
+}
+
